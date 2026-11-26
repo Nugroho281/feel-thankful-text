@@ -16,7 +16,18 @@ TEXT = (
 )
 
 
+def _validate_text(text: str) -> None:
+    """Runtime gate: the competition requires 1-1000 non-blank characters."""
+    if not text or not text.strip():
+        raise SystemExit("entry text must be non-empty and not whitespace-only")
+    if not 1 <= len(text) <= 1000:
+        raise SystemExit(
+            f"entry text must be 1-1000 characters, got {len(text)}"
+        )
+
+
 def main() -> None:
+    _validate_text(TEXT)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
